@@ -22,8 +22,8 @@ android {
         applicationId = "com.example.reliefdistribution"
         minSdk = 24
         targetSdk = 34
-        versionCode = 3
-        versionName = "2.0.0-rc1"
+        versionCode = 4
+        versionName = "3.0.0-rc1"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
         manifestPlaceholders["MAPS_API_KEY"] = mapsApiKey
