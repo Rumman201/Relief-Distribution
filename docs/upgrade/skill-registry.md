@@ -111,5 +111,10 @@ This registry documents all active Antigravity engineering skills created and co
 | `release-gate-governance` | Formal quality gate evaluation, release blocker tracking, Go/No-Go | Adjudicating the 30 Master Release Gates | Release Governance & Quality | Core skill for Phase 10.2 |
 | `operational-handoff-engineering` | Operational readiness transfer, deployment runbooks, alert playbooks | Formulating operational handoff and deployment | DevOps & Site Reliability | Core skill for Phase 10.2 |
 | `final-audit-evidence-packaging` | Audit trail compilation, evidence package indexing, RTM reconciliation | Assembling the regulatory engineering audit dossier | Compliance & Audit Engineering | Core skill for Phase 10.2 |
+| `mesh-network-engineering` | P2P off-grid disaster mesh sync, BLE and Wi-Fi Direct relay protocols, hop limits | Engineering peer-to-peer zero-connectivity disaster mesh | Mesh & Off-Grid Systems | Core skill for Phase 11 |
+| `p2p-mesh-transport-engineering` | P2P transport adapters, Wi-Fi Direct/BLE discovery, opportunistic relaying | Managing ad-hoc wireless links and discovery duty cycles | Wireless Transport & P2P | Core skill for Phase 12 |
+| `cryptographic-handover-verification` | Cryptographic QR scanning, HMAC-SHA256 signatures, anti-replay defense | Verifying aid handover and preventing supply diversion | Cryptography & Supply Chain | Core skill for Phase 13 |
+| `disaster-gis-routing-engineering` | Ray-Casting polygon containment, linear obstruction buffering, dynamic detour waypoints | Autonomous routing around flood inundations and collapsed bridges | Spatial GIS & Routing | Core skill for Phase 14 |
+| `multimodal-ai-disaster-triage` | Multi-lingual audio voice distress parsing, Bengali NLP, spatial hazard fusion | AI triage for casualties, infants, and trapped disaster victims | Multimodal AI & Triage | Core skill for Phase 15 |
 
-All skills reside in `.agents/skills/<skill-name>/SKILL.md` with complete YAML frontmatter and step-by-step engineering protocols. Total registered specialist skills: 107.
+All skills reside in `.agents/skills/<skill-name>/SKILL.md` with complete YAML frontmatter and step-by-step engineering protocols. Total registered specialist skills: 112.
