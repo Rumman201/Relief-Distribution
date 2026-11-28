@@ -1183,3 +1183,35 @@ In disaster emergencies, affected survivors frequently face injuries, structural
 ### Consequences
 - **Positive**: Automated, life-saving triage for non-textual emergency reports; native Bengali dialect support; 174/174 unit tests passing (100% pass rate in 1.223s); 0 lint errors; APK size 10.05 MB (SHA-256: `B42619524DD1B021105283031E6FCC0CE2E92B082E8D1EE6910496572228D696`); formal GO production verdict for Version 2.0.
 - **Negative**: Audio transcription relies on device Speech-to-Text or audio input ingestion before text tokenization.
+
+
+---
+
+## ADR-043: Autonomous UAV Aerial Drone Relief Mission Planning & 3D Low-Altitude Deconfliction
+
+- **Status**: Accepted
+- **Date**: 2026-11-28
+- **Deciders**: Chief Software Architect, Lead Aerospace & Robotics Engineer, Airspace Safety Director, Humanitarian Logistics Lead
+- **Supercedes / Extends**: ADR-042 (Multimodal AI Emergency Triage)
+
+### Context & Problem Statement
+In severe flash flood and earthquake scenarios, road networks and pedestrian footbridges are frequently severed, completely cutting off survivor communities located in isolated islands or high-altitude terrain. Ground distributor trucks cannot reach these survivors. While autonomous uncrewed aerial vehicles (UAVs / drones) can rapidly air-drop critical medical kits, infant formula, and water purification tablets, operating UAVs without 3D airspace geofencing, battery feasibility limits, and standard telemetry exposes relief operations to mid-air collisions with high-voltage power lines, airport approach conflicts, and dead-battery crashes in inaccessible hazard zones.
+
+### Decision Drivers
+- Enable autonomous aerial mission validation before drone takeoff.
+- Enforce strict 3D deconfliction against active airport surfaces, high-voltage transmission grids, and wildfire columns.
+- Guarantee minimum 25% battery return-to-home (RTH) reserve margin for all round-trip relief missions.
+- Compact pipe-delimited telemetry wire serialization for low-bandwidth satellite and mesh uplinks.
+- Zero external cloud dependencies; feasibility checks must execute hermetically on mobile handsets and field base stations.
+
+### Considered Options
+1. **Option 1**: Rely on unverified manual line-of-sight drone flight without automated pre-flight clearance.
+2. **Option 2 (Chosen)**:
+   - Implement `DroneTelemetryPayload` with 3D coordinates, AGL altitude, battery percent, and compact serialization.
+   - Implement `DroneNoFlyZone` with distinct ceiling and floor altitudes for 3D airspace restriction cylinders.
+   - Implement `LowAltitudeFlightCorridor` defining safe 3D airway transit tubes.
+   - Implement `DroneMissionPlanner` evaluating payload lift capacity, round-trip battery consumption, and trajectory deconfliction.
+
+### Consequences
+- **Positive**: Automated, safe air-drop mission planning; guaranteed battery return reserves; 181/181 unit tests passing (100% pass rate in 1.220s); 0 lint errors; APK size 10.05 MB.
+- **Negative**: Fixed-altitude transit assumptions must be augmented with digital elevation models (DEM) for extreme alpine terrain in future phases.

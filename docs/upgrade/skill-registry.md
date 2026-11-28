@@ -116,5 +116,6 @@ This registry documents all active Antigravity engineering skills created and co
 | `cryptographic-handover-verification` | Cryptographic QR scanning, HMAC-SHA256 signatures, anti-replay defense | Verifying aid handover and preventing supply diversion | Cryptography & Supply Chain | Core skill for Phase 13 |
 | `disaster-gis-routing-engineering` | Ray-Casting polygon containment, linear obstruction buffering, dynamic detour waypoints | Autonomous routing around flood inundations and collapsed bridges | Spatial GIS & Routing | Core skill for Phase 14 |
 | `multimodal-ai-disaster-triage` | Multi-lingual audio voice distress parsing, Bengali NLP, spatial hazard fusion | AI triage for casualties, infants, and trapped disaster victims | Multimodal AI & Triage | Core skill for Phase 15 |
+| `autonomous-drone-logistics` | 3D airspace deconfliction, UAV telemetry wire format, battery feasibility planning | Autonomous aerial drone delivery to isolated disaster communities | Aerospace & Drone Logistics | Core skill for Phase 16 |
 
-All skills reside in `.agents/skills/<skill-name>/SKILL.md` with complete YAML frontmatter and step-by-step engineering protocols. Total registered specialist skills: 112.
+All skills reside in `.agents/skills/<skill-name>/SKILL.md` with complete YAML frontmatter and step-by-step engineering protocols. Total registered specialist skills: 113.
