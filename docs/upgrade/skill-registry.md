@@ -118,5 +118,6 @@ This registry documents all active Antigravity engineering skills created and co
 | `multimodal-ai-disaster-triage` | Multi-lingual audio voice distress parsing, Bengali NLP, spatial hazard fusion | AI triage for casualties, infants, and trapped disaster victims | Multimodal AI & Triage | Core skill for Phase 15 |
 | `autonomous-drone-logistics` | 3D airspace deconfliction, UAV telemetry wire format, battery feasibility planning | Autonomous aerial drone delivery to isolated disaster communities | Aerospace & Drone Logistics | Core skill for Phase 16 |
 | `satellite-communications-engineering` | 3GPP NTN direct-to-cell compaction, 24-bit coordinate quantization, link budgets | Satellite emergency telemetry and store-and-forward queue management | Satellite & Space Communications | Core skill for Phase 17 |
+| `federated-edge-privacy` | Decentralized spatial clustering, Laplace ε-differential privacy, FedAvg clipping | Privacy-preserving casualty analytics and federated AI triage | Privacy Engineering & Federated AI | Core skill for Phase 18 |
 
-All skills reside in `.agents/skills/<skill-name>/SKILL.md` with complete YAML frontmatter and step-by-step engineering protocols. Total registered specialist skills: 114.
+All skills reside in `.agents/skills/<skill-name>/SKILL.md` with complete YAML frontmatter and step-by-step engineering protocols. Total registered specialist skills: 115.
