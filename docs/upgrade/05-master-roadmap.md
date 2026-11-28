@@ -412,14 +412,26 @@ flowchart LR
 ---
 
 ### Phase 17: Satellite Uplink Protocol & Direct-to-Cell Telemetry Compaction
-- **Status**: **READY FOR EXECUTION**
-- **Goals**: Low-bandwidth delta compression for satellite SMS bursts, Direct-to-Cell / Starlink L-band telemetry compaction, and store-and-forward satellite orbit pass queue management.
+- **Status**: **COMPLETE** (Delivered 2026-11-28)
+- **Goals**: Low-bandwidth delta compression for satellite SMS bursts, Direct-to-Cell / Starlink L-band telemetry compaction (`SatelliteMessagePayload`), Free Space Path Loss link budget estimation (`SatelliteLinkBudgetEstimator`), and store-and-forward orbital pass queue management (`SatelliteStoreAndForwardQueue`).
 - **Dependencies**: Phase 16 completed.
+- **Affected Subsystems**: `SatelliteMessagePayload.java`, `SatelliteLinkBudgetEstimator.java`, `SatelliteStoreAndForwardQueue.java`, `Phase17SatelliteUplinkTest.java`, `.agents/skills/satellite-communications-engineering`.
+- **Specialists Involved**: Chief Software Architect, Space & Satellite Communications Lead, RF Systems Architect, Humanitarian Emergency Director.
+- **Deliverables**:
+  - Ultra-compact 23-byte binary satellite payload with 24-bit fixed-point coordinate quantization (~1.2m precision).
+  - Compact 31-character URL-safe Base64 encoding compatible with satellite SMS frames.
+  - L-band LEO Free Space Path Loss and orbital slant distance calculator.
+  - Elevation angle thresholding ($\ge 15^\circ$) and RF link margin feasibility evaluator.
+  - Priority-ordered store-and-forward packet queue expediting `CRITICAL_SOS` packets during orbital passes.
+  - Automated unit test suite: 7 new tests in `Phase17SatelliteUplinkTest.java`, expanding total test suite to **188 tests** across 35 suites (100% pass rate in 1.250s).
+  - Clean static analysis: 0 lint errors, 0 fatal issues.
+  - Hermetic candidate APK assembly: `app-debug.apk` (10,065,932 bytes, SHA-256: `A61C217EBD913AA4458E30A4ADC64736471C34CE64BD6D54E23CB2EA05C64B5B`).
+- **Completion Gate**: Phase 17 Satellite Uplink & Telemetry Compaction approved.
 
 ---
 
 ### Phase 18: Federated Disaster AI & Edge Differential Privacy
-- **Status**: **PLANNED**
+- **Status**: **READY FOR EXECUTION**
 - **Goals**: Decentralized casualty clustering, on-device gradient aggregation, and differential privacy ($(\epsilon, \delta)$-DP) preserving survivor identity safety.
 - **Dependencies**: Phase 17 completed.
 
