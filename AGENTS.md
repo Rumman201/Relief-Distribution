@@ -17,9 +17,9 @@ This document establishes persistent engineering standards, invariants, and guid
 ## 2. Android & Technology Invariants
 
 - **Minimum Supported API**: Android 7.0 (API level 24).
-- **Target & Compile SDK**: Android 14 (API level 34).
-- **Language Compatibility**: Java 17 / Kotlin 1.9+.
-- **Build System**: Gradle 8.9 (Kotlin DSL) with Android Gradle Plugin (AGP) 8.7.3.
+- **Target & Compile SDK**: Android 17 (API level 37).
+- **Language Compatibility**: Java 17 (Kotlin via AGP 9.5 built-in Kotlin, KGP 2.2.10; no `kotlin-android` plugin).
+- **Build System**: Gradle 9.6.0 (Kotlin DSL) with Android Gradle Plugin (AGP) 9.5.3.
 - **ViewBinding**: All new and refactored UI code must use Android Jetpack `ViewBinding` instead of unsafe `findViewById`.
 - **UI Responsiveness**: All form screens and content layouts must be enclosed in `ScrollView` or `NestedScrollView` to guarantee usability across small screens and soft keyboard appearances.
 - **Safety Over Direct Dialing**: Emergency calls must invoke `Intent.ACTION_DIAL` (`Uri.parse("tel:999")`), never dangerous `Intent.ACTION_CALL` requiring privileged permissions.

@@ -54,6 +54,7 @@ public class MapActivity extends AppCompatActivity implements OnMapReadyCallback
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         binding = ActivityMapBinding.inflate(getLayoutInflater());
+        SystemBarInsets.apply(this, binding.getRoot());
         setContentView(binding.getRoot());
 
         mapViewModel = new ViewModelProvider(this).get(MapViewModel.class);

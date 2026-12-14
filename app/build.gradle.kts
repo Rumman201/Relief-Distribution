@@ -3,7 +3,6 @@ import java.util.Properties
 plugins {
     alias(libs.plugins.android.application)
     alias(libs.plugins.google.gms.google.services)
-    alias(libs.plugins.kotlin.android)
 }
 
 val localProperties = Properties().apply {
@@ -16,14 +15,14 @@ val mapsApiKey: String = (localProperties.getProperty("MAPS_API_KEY") ?: System.
 
 android {
     namespace = "com.example.reliefdistribution"
-    compileSdk = 34
+    compileSdk = 37
 
     defaultConfig {
         applicationId = "com.example.reliefdistribution"
         minSdk = 24
-        targetSdk = 34
-        versionCode = 4
-        versionName = "3.0.0-rc1"
+        targetSdk = 37
+        versionCode = 8
+        versionName = "3.4.0-rc1"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
         manifestPlaceholders["MAPS_API_KEY"] = mapsApiKey

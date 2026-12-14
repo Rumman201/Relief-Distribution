@@ -22,10 +22,9 @@
         <item name="colorError">@color/emergency_red</item>
         <item name="colorOnError">@color/on_emergency</item>
 
-        <!-- System Bars -->
-        <item name="android:statusBarColor">@color/primary</item>
+        <!-- System Bars: edge-to-edge is enforced at targetSdk 35 (Phase 21);
+             bar colors here are ignored, SystemBarInsets handles insets. -->
         <item name="android:windowLightStatusBar">false</item>
-        <item name="android:navigationBarColor">@color/surface</item>
         <item name="android:windowLightNavigationBar" tools:targetApi="27">true</item>
 
         <!-- Default Component Styling -->

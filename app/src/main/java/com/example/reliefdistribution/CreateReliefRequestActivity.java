@@ -7,6 +7,8 @@ import android.view.View;
 import android.widget.ArrayAdapter;
 import android.widget.Toast;
 
+import androidx.activity.result.ActivityResultLauncher;
+import androidx.activity.result.contract.ActivityResultContracts;
 import androidx.appcompat.app.AppCompatActivity;
 
 import com.example.reliefdistribution.data.ai.ReliefTriageAdvisor;
@@ -33,7 +35,22 @@ public class CreateReliefRequestActivity extends AppCompatActivity {
     private LatLng selectedLocation;
     private String selectedAddress = "";
 
-    private static final int LOCATION_PICKER_REQUEST = 1001;
+    // Phase 22: replaces deprecated startActivityForResult/onActivityResult.
+    private final ActivityResultLauncher<Intent> locationPickerLauncher =
+            registerForActivityResult(new ActivityResultContracts.StartActivityForResult(), result -> {
+                if (binding == null) return;
+                if (result.getResultCode() == RESULT_OK && result.getData() != null) {
+                    double lat = result.getData().getDoubleExtra("LATITUDE", 0);
+                    double lng = result.getData().getDoubleExtra("LONGITUDE", 0);
+                    String address = result.getData().getStringExtra("ADDRESS");
+
+                    selectedLocation = new LatLng(lat, lng);
+                    selectedAddress = address != null ? address : "";
+
+                    binding.etLocation.setText(selectedAddress);
+                    binding.tilLocation.setError(null);
+                }
+            });
 
     private final String[] categories = {"Food", "Water", "Medicine", "Clothing", "Shelter", "Hygiene", "Other"};
     private final String[] priorities = {"Low", "Medium", "High", "Critical"};
@@ -42,6 +59,7 @@ public class CreateReliefRequestActivity extends AppCompatActivity {
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         binding = ActivityCreateReliefRequestBinding.inflate(getLayoutInflater());
+        SystemBarInsets.apply(this, binding.getRoot());
         setContentView(binding.getRoot());
 
         mAuth = FirebaseAuth.getInstance();
@@ -74,7 +92,7 @@ public class CreateReliefRequestActivity extends AppCompatActivity {
         binding.btnSelectLocation.setOnClickListener(v -> {
             Intent intent = new Intent(this, MapActivity.class);
             intent.putExtra("PICK_LOCATION", true);
-            startActivityForResult(intent, LOCATION_PICKER_REQUEST);
+            locationPickerLauncher.launch(intent);
         });
 
         binding.btnSubmit.setOnClickListener(v -> validateAndSubmit());
@@ -218,22 +236,6 @@ public class CreateReliefRequestActivity extends AppCompatActivity {
                     }
                     Toast.makeText(this, "Failed to submit request: " + e.getMessage(), Toast.LENGTH_LONG).show();
                 });
-    }
-
-    @Override
-    protected void onActivityResult(int requestCode, int resultCode, Intent data) {
-        super.onActivityResult(requestCode, resultCode, data);
-        if (requestCode == LOCATION_PICKER_REQUEST && resultCode == RESULT_OK && data != null) {
-            double lat = data.getDoubleExtra("LATITUDE", 0);
-            double lng = data.getDoubleExtra("LONGITUDE", 0);
-            String address = data.getStringExtra("ADDRESS");
-
-            selectedLocation = new LatLng(lat, lng);
-            selectedAddress = address != null ? address : "";
-
-            binding.etLocation.setText(selectedAddress);
-            binding.tilLocation.setError(null);
-        }
     }
 
     @Override

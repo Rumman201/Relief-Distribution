@@ -449,14 +449,68 @@ flowchart LR
 ---
 
 ### Phase 19: UN OCHA & CAP Multi-Agency Interoperability Protocol
-- **Status**: **READY FOR EXECUTION**
+- **Status**: **COMPLETE** (Delivered 2026-11-28; see `222-226`)
 - **Goals**: OASIS Common Alerting Protocol (CAP v1.2) XML/JSON ingestion, UN Humanitarian Data Exchange (HDX) synchronization, and Red Cross multi-agency dispatch handoffs.
 - **Dependencies**: Phase 18 completed.
 
 ---
 
 ### Phase 20: Version 3.0 Production Release Candidate Certification
-- **Status**: **PLANNED**
+- **Status**: **COMPLETE** (Delivered 2026-11-28; see `227-231`)
 - **Goals**: Re-evaluation of 35 Master Release Gates, cryptographic attestation of Version 3.0 candidate binary (`3.0.0-rc1`), and enterprise humanitarian production sign-off.
 - **Dependencies**: Phase 19 completed.
+
+---
+
+### Phase 21: Toolchain & Android 15 (SDK 35) Platform Upgrade — COMPLETE
+- **Status**: **COMPLETE** (Delivered 2026-12-12; see `232-phase-21-toolchain-sdk35-upgrade.md`)
+- **Goals**: Verify/complete the in-progress toolchain bump (Gradle 8.12, AGP 8.9.0, Kotlin 2.1.0, Firebase BOM 33.12.0, AndroidX Activity 1.10.0/Lifecycle 2.9.1) and raise compile/target SDK 34→35 with enforced edge-to-edge compliance.
+- **Dependencies**: Phase 20 completed.
+- **Affected Subsystems**: `gradle/libs.versions.toml`, `gradle/wrapper/gradle-wrapper.properties`, `app/build.gradle.kts` (SDK 35, versionCode 5 / `3.1.0-rc1`, Kotlin JVM 17), `SystemBarInsets.java` + 14 activities, `themes.xml`, `AndroidManifest.xml`, `.github/workflows/android.yml` (setup-android@v3 SDK 35 step); deleted dead template `MainActivity`/`activity_main.xml`.
+- **Verification Gates**:
+  - Unit tests: **202/202 passed** (37 suites, 0 failures/errors).
+  - Static Analysis: `lintDebug` exit code 0 (0 errors, 355 warnings).
+  - Clean build: `assembleDebug` exit code 0 (`app-debug.apk`, 10,832,136 bytes, SHA-256: `E2F28177F3EE5096FA3C992A8E69585C518383FF3E56C63531B35E3A899F85D2`); aapt2 confirms compileSdk/targetSdk 35.
+  - Baseline note: pre-upgrade bump failed CheckAarMetadata (activity 1.10.0 requires compileSdk ≥35) — SDK raise was mandatory.
+- **Completion Gate**: Phase 21 Toolchain, SDK 35 & Edge-to-Edge approved. Phase 22 candidates (SDK 36/AGP, dead `GoogleMap` shim removal, lint burn-down) tracked in `232` §6.
+
+---
+
+### Phase 22: Android 16 (SDK 36) & AGP 8.13 Platform Upgrade — COMPLETE
+- **Status**: **COMPLETE** (Delivered 2026-12-12; see `233-phase-22-sdk36-agp813-upgrade.md`)
+- **Goals**: compile/target SDK 35→36 on latest stable AGP 8.x (8.13.2, max API 36.1) + Gradle 8.14.3 + Kotlin 2.3.21 (documented AGP-8.13 pairing); regenerate Gradle wrapper; explicit predictive-back opt-in; remove dead `GoogleMap` shim; migrate deprecated `startActivityForResult` to `ActivityResultLauncher`.
+- **Dependencies**: Phase 21 completed (uncommitted in same working tree).
+- **Affected Subsystems**: `gradle/libs.versions.toml`, `gradle/wrapper/*` + `gradlew(.bat)`, `app/build.gradle.kts` (SDK 36, versionCode 6 / `3.2.0-rc1`), `AndroidManifest.xml` (predictive back, `GoogleMap` entry removed), `CreateReliefRequestActivity.java` (ActivityResultLauncher), deleted `GoogleMap.java`/`activity_google_map.xml`, `.github/workflows/android.yml` (SDK 36 step).
+- **Verification Gates**:
+  - Unit tests: **202/202 passed** (37 suites, 0 failures/errors).
+  - Static Analysis: `lintDebug` exit code 0 (0 errors, 318 warnings).
+  - Clean build: `assembleDebug` exit code 0 (`app-debug.apk`, 10,947,764 bytes, SHA-256: `57FA43A881280A3F64BF031A965C52ACCAE4E7AEFCA1BF3362B5336FF74A97D2`); aapt2 confirms compile/targetSdk 36; `zipalign -c -P 16` successful (zero `.so` entries in APK).
+- **Completion Gate**: Phase 22 SDK 36 & AGP 8.13 approved. Phase 23 candidates (AGP 9.5/Gradle 9/API 37, lint burn-down, on-device QA) tracked in `233` §6.
+
+---
+
+### Phase 23: AGP 9.5, Gradle 9.6 & Android 17 (SDK 37) Migration — COMPLETE
+- **Status**: **COMPLETE** (Delivered 2026-12-12; see `234-phase-23-agp9-gradle9-sdk37-upgrade.md`)
+- **Goals**: AGP 8.13.2→9.5.3 with built-in Kotlin migration (remove `kotlin-android` plugin everywhere), Gradle 8.14.3→9.6.0 + wrapper regeneration, compile/target SDK 36→37, google-services plugin 4.4.3→4.6.0, stale gradle.properties cleanup.
+- **Dependencies**: Phase 22 completed (uncommitted in same working tree).
+- **Affected Subsystems**: `gradle/libs.versions.toml`, `build.gradle.kts`, `app/build.gradle.kts` (SDK 37, versionCode 7 / `3.3.0-rc1`, kotlin block removed), `gradle/wrapper/*` + `gradlew(.bat)`, `gradle.properties`, `AndroidManifest.xml`, `.github/workflows/android.yml` (SDK 37 step).
+- **Verification Gates**:
+  - Unit tests: **202/202 passed** (37 suites, 0 failures/errors).
+  - Static Analysis: `lintDebug` exit code 0 (0 errors, 317 warnings).
+  - Clean build: `assembleDebug` exit code 0 (`app-debug.apk`, 10,905,795 bytes, SHA-256: `278CA0CB4FD8E1A77D6E1527050C322C8328AEB9A26DB270B4CFC0F2047F1410`); aapt2 confirms compile/targetSdk 37; `zipalign -c -P 16` successful.
+  - API 37 behavior audit: all sensitive surfaces grep-verified absent; remaining changes platform-defaulted (see `234` §5).
+- **Completion Gate**: Phase 23 AGP 9 / Gradle 9 / SDK 37 approved. Phase 24 candidates (library major bumps, lint burn-down, on-device QA) tracked in `234` §6.
+
+---
+
+### Phase 24: Library Major Bumps & Unused-Resource Hygiene — COMPLETE
+- **Status**: **COMPLETE** (Delivered 2026-12-12; see `235-phase-24-library-majors-resource-hygiene.md`)
+- **Goals**: Move all 11 lint-flagged libraries to suggested latest (Firebase BOM 35.3.0, firebase-auth 25.0.0, firebase-database 23.0.1, play-services-auth 22.0.0, play-services-maps 20.1.0, appcompat 1.8.0, material 1.14.0, activity 1.13.0, lifecycle 2.11.1, constraintlayout 2.2.2); delete 26 verified-unused resources.
+- **Dependencies**: Phase 23 completed (uncommitted in same working tree).
+- **Affected Subsystems**: `gradle/libs.versions.toml`, `app/build.gradle.kts` (versionCode 8 / `3.4.0-rc1`), 15 deleted drawables, `colors.xml`/`dimens.xml` entries. No Java source changes required.
+- **Verification Gates**:
+  - Unit tests: **202/202 passed** (37 suites, 0 failures/errors).
+  - Static Analysis: `lintDebug` exit code 0 (0 errors, 278 warnings; GradleDependency 0, UnusedResources 0).
+  - Clean build: `assembleDebug` exit code 0 (`app-debug.apk`, 12,230,942 bytes, SHA-256: `C3222181545F085279C83EF9ECCE62E2C1D20AD3D573539F455F58E64CB4B306`); aapt2 confirms SDK 37; `zipalign -c -P 16` successful incl. new `libdatastore_shared_counter.so` (4 ABIs).
+- **Completion Gate**: Phase 24 library & resource hygiene approved. Phase 25 candidates (HardcodedText extraction, release packaging/R8, unused-dep audit, device QA) tracked in `235` §6.
 

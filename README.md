@@ -19,9 +19,9 @@ An Android application engineered for disaster relief operations and humanitaria
 
 ## 2. Technology Stack
 
-- **Target OS**: Android 7.0 (API 24) to Android 14 (API 34)
-- **Runtime**: OpenJDK 17 (Java 11/17 compatibility)
-- **Build System**: Gradle 8.9 (Kotlin DSL) with Android Gradle Plugin (AGP) 8.7.3
+- **Target OS**: Android 7.0 (API 24) to Android 17 (API 37)
+- **Runtime**: OpenJDK 17 (Java 17; Kotlin via AGP 9.5 built-in Kotlin)
+- **Build System**: Gradle 9.6.0 (Kotlin DSL) with Android Gradle Plugin (AGP) 9.5.3
 - **Cloud Backend**: Google Firebase (Authentication & Realtime Database)
 - **Geospatial & Maps**: Google Play Services Maps & Location SDK
 
@@ -31,7 +31,7 @@ An Android application engineered for disaster relief operations and humanitaria
 
 ### Prerequisites
 1. **Java Development Kit**: OpenJDK 17 (`JAVA_HOME` pointing to JDK 17).
-2. **Android SDK**: Android SDK Platform 34 and Build-Tools 34.0.0 (`ANDROID_HOME` configured).
+2. **Android SDK**: Android SDK Platform 37 and Build-Tools 36.0.0 (`ANDROID_HOME` configured).
 
 ### Setup Configuration
 1. Clone the repository:
@@ -91,13 +91,11 @@ Persistent engineering intelligence and decision records are maintained in [`doc
 | Phase | Title | Status |
 | :---: | :--- | :---: |
 | **Phase 1** | **Project Intelligence, Foundations & Critical Fixes** | **COMPLETED** |
-| Phase 2 | Architecture Modernization & Clean MVVM Decoupling | Planned (Next) |
-| Phase 3 | Backend, Data Engineering & Offline Resiliency | Planned |
-| Phase 4 | Frontend Experience, Design System & Accessibility | Planned |
-| Phase 5 | Advanced Capabilities & Relief Operations | Planned |
-| Phase 6 | Security, Privacy & Compliance Hardening | Planned |
-| Phase 7 | Performance, Battery & Scalability Engineering | Planned |
-| Phase 8 | DevOps, CI/CD & Operational Excellence | Planned |
-| Phase 9 | Comprehensive QA, Adversarial & Multi-Device Testing | Planned |
-| Phase 10 | Final Overhaul, Production Certification & Release | Planned |
+| Phases 2–10.2 | Architecture, Backend, Frontend, Security, Performance, DevOps, QA & Certification | **COMPLETED** |
+| Phases 11–15 | Version 2.0: Offline Mesh, QR Supply Chain, Disaster GIS, Multimodal AI | **COMPLETED** |
+| Phases 16–20 | Version 3.0: Drone Logistics, Satellite Uplink, Federated AI, UN OCHA Interop & Release Certification | **COMPLETED** |
+| Phase 21 | Toolchain & Android 15 (SDK 35) Platform Upgrade (`3.1.0-rc1`) | **COMPLETED** |
+| Phase 22 | Android 16 (SDK 36), AGP 8.13.2 & Gradle 8.14.3 Upgrade (`3.2.0-rc1`) | **COMPLETED** |
+| Phase 23 | AGP 9.5.3, Gradle 9.6 & Android 17 (SDK 37) Migration, Built-in Kotlin (`3.3.0-rc1`) | **COMPLETED** |
+| Phase 24 | Library Major Bumps (Firebase BOM 35.3.0 et al.) & Unused-Resource Hygiene (`3.4.0-rc1`) | **COMPLETED** |
 

@@ -61,6 +61,7 @@ public class InventoryManagementActivity extends AppCompatActivity {
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         binding = ActivityInventoryManagementBinding.inflate(getLayoutInflater());
+        SystemBarInsets.apply(this, binding.getRoot());
         setContentView(binding.getRoot());
 
         mAuth = FirebaseAuth.getInstance();

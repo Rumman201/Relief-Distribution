@@ -57,6 +57,7 @@ public class ManageRequestsActivity extends AppCompatActivity {
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         binding = ActivityManageRequestsBinding.inflate(getLayoutInflater());
+        SystemBarInsets.apply(this, binding.getRoot());
         setContentView(binding.getRoot());
 
         mAuth = FirebaseAuth.getInstance();

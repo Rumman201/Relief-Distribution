@@ -29,6 +29,7 @@ public class SignUpActivity extends AppCompatActivity {
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         binding = ActivitySignUpBinding.inflate(getLayoutInflater());
+        SystemBarInsets.apply(this, binding.getRoot());
         setContentView(binding.getRoot());
 
         // Apply smooth entrance motion
