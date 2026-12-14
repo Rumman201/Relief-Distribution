@@ -1,8 +1,10 @@
-# GPS Guided Relief Distribution System
+# Relief Distribution
 
-An Android application engineered for disaster relief operations and humanitarian logistics coordination, connecting Disaster Survivors with Relief Distributors.
+An Android app for requesting supplies and coordinating delivery during disaster response. People can request essentials and locate nearby hubs. Distributors can use the map to coordinate relief operations.
 
----
+[Android app](app/) · [Database structure](DATABASE_STRUCTURE.md) · [Cloud Functions](functions/) · [Engineering notes](docs/upgrade/)
+
+For local testing, use an isolated Firebase project, synthetic profiles and simulated locations. Check the Firebase configuration before signing in or writing records.
 
 ## 1. System Capabilities & Personas
 
@@ -36,8 +38,8 @@ An Android application engineered for disaster relief operations and humanitaria
 ### Setup Configuration
 1. Clone the repository:
    ```bash
-   git clone <repo-url>
-   cd Relief-Distribution-App
+   git clone https://github.com/Rumman201/Relief-Distribution.git
+   cd Relief-Distribution
    ```
 2. Set up local configuration from the provided template:
    ```bash
@@ -46,7 +48,7 @@ An Android application engineered for disaster relief operations and humanitaria
 3. Edit `local.properties` to ensure `sdk.dir` matches your local Android SDK path and provide your Google Maps API key:
    ```properties
    sdk.dir=C\:\\Users\\<Username>\\AppData\\Local\\Android\\Sdk
-   MAPS_API_KEY=AIzaSy...YourKey...
+   MAPS_API_KEY=YOUR_LOCAL_MAPS_KEY
    ```
 
 ### Build & Verification Commands
@@ -84,18 +86,4 @@ Persistent engineering intelligence and decision records are maintained in [`doc
 2. **Secrets Protection**: API keys are injected via `local.properties` and Gradle manifest placeholders; never committed in `strings.xml`.
 3. **Safe Telephony**: Emergency 999 calls utilize `Intent.ACTION_DIAL` requiring user confirmation, eliminating dangerous `CALL_PHONE` permissions.
 
----
-
-## 6. Transformation Program Status
-
-| Phase | Title | Status |
-| :---: | :--- | :---: |
-| **Phase 1** | **Project Intelligence, Foundations & Critical Fixes** | **COMPLETED** |
-| Phases 2–10.2 | Architecture, Backend, Frontend, Security, Performance, DevOps, QA & Certification | **COMPLETED** |
-| Phases 11–15 | Version 2.0: Offline Mesh, QR Supply Chain, Disaster GIS, Multimodal AI | **COMPLETED** |
-| Phases 16–20 | Version 3.0: Drone Logistics, Satellite Uplink, Federated AI, UN OCHA Interop & Release Certification | **COMPLETED** |
-| Phase 21 | Toolchain & Android 15 (SDK 35) Platform Upgrade (`3.1.0-rc1`) | **COMPLETED** |
-| Phase 22 | Android 16 (SDK 36), AGP 8.13.2 & Gradle 8.14.3 Upgrade (`3.2.0-rc1`) | **COMPLETED** |
-| Phase 23 | AGP 9.5.3, Gradle 9.6 & Android 17 (SDK 37) Migration, Built-in Kotlin (`3.3.0-rc1`) | **COMPLETED** |
-| Phase 24 | Library Major Bumps (Firebase BOM 35.3.0 et al.) & Unused-Resource Hygiene (`3.4.0-rc1`) | **COMPLETED** |
-
+See the [developer setup notes](docs/upgrade/local-setup.md) for a preflight checklist and the [upgrade archive](docs/upgrade/) for historical phase reports.
